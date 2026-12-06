@@ -61,7 +61,7 @@ CATS = [
     ]},
     {"id": "product", "name": "Product ads", "sub": "Cinematic presentation for products.", "layout": "grid", "ratio": "16/9", "items": [
         "assets\\product_ads\\product_02.mp4",
-        "assets\\product_ads\\product_02.mp4"
+        "assets\\product_ads\\product_03.mp4"
     ]},
    {"id": "ai", "name": "AI model", "sub": "AI-assisted model imagery and visual concepts.",
  "layout": "grid", "ratio": "4/5",
