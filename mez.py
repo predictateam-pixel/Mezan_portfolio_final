@@ -49,8 +49,9 @@ CATS = [
         "assets\\reels\\reel_05.mp4"
     ]},
     {"id": "motion", "name": "Designed to move.", "tab": "Motion Graphics", "sub": "Exploring motion, typography, animation, and visual expression through dynamic creative compositions.", "layout": "bento", "ratio": "16/9", "items": [
-        "assets\motion\motion_01.mp4",
-        "assets\motion\motion_03.mp4"
+        "assets\\motion\\motion_01.mp4",
+        "assets\\motion\\motion_02.mp4"
+        "assets\\motion\\motion_03.mp4"
     ]},
     {"id": "thumbs", "name": "Thumbnail design", "sub": "Clean composition and readable type.", "layout": "grid", "ratio": "16/9",
      "items": ["assets/thumbnails/thumbnail_01.jpg", "assets/thumbnails/thumbnail_02.jpg", "assets/thumbnails/thumbnail_03.jpg"]},
@@ -321,7 +322,7 @@ orb_style = "" if CONFIG["photo"] else f"transform:translate({tx}%,{ty}%) rotate
 with st.container(key="hero"):
     md('<a id="home"></a>'
        f'<div class="hi{" ph" if CONFIG["photo"] else ""}">'
-       '<div class="cap c1">AI Creative<br>Graphic Designer<br>Video Editor</div>'
+    
        f'<div class="word" role="heading" aria-level="1">{SL[si]}</div>'
        f'<div class="orb" aria-hidden="true" style="{orb_style}">{ORB}</div>'
        '<div class="cap c2">Creativity<br>meets<br>technology.</div>'
@@ -457,7 +458,7 @@ with st.container(key="sec-contact"):
         md('<span class="tc">00:05</span><div class="h2">Let\'s create something great.</div>'
            '<p class="lead">Have a creative idea or a project in mind? Let\'s connect and explore what we can create together.</p>'
            f'<div class="ci"><span><b>Instagram</b> &nbsp;_mezan•_•sky_</span><span><b>Location</b> &nbsp;Kolkata, West Bengal, India</span>{phone}</div>'
-           f'<div class="row"><a class="btn p" href="#cform">CONTACT ME</a><a class="btn" href="{esc(IG)}" target="_blank" rel="noopener">INSTAGRAM</a><a class="btn" href="#work">VIEW MY WORK</a></div>')
+           f'<div class="row"><a class="btn p" href="#cform">CONTACT ME</a><a class="btn" href="{esc(IG)}" target="_blank" rel="noopener">INSTAGRAM</a><a class="btn" href="https://drive.google.com/file/d/1oM9ki5aR2GiuyWsBG7y3UQQwtWAU_GOy/view?usp=drivesdk">MORE DETAILS</a></div>')
     with right:
         md('<a id="cform"></a>')
         with st.form("cform", border=False):
