@@ -55,7 +55,10 @@ CATS = [
     {"id": "thumbs", "name": "Thumbnail design", "sub": "Clean composition and readable type.", "layout": "grid", "ratio": "16/9",
      "items": ["assets/thumbnails/thumbnail_01.jpg", "assets/thumbnails/thumbnail_02.jpg", "assets/thumbnails/thumbnail_03.jpg"]},
     {"id": "doc", "name": "Documentary", "sub": "Footage shaped into structured stories.", "layout": "wide", "ratio": "21/9", "items": []},
-    {"id": "ugc", "name": "UGC ads", "sub": "Creator-style ads that feel natural.", "layout": "strip", "ratio": "9/16", "items": []},
+    {"id": "ugc", "name": "UGC ads", "sub": "Creator-style ads that feel natural.", "layout": "strip", "ratio": "9/16", "items": [
+        "assets\\ugc\\ugc_01.mp4",
+        "assets\\ugc\\ugc_02.mp4"
+    ]},
     {"id": "product", "name": "Product ads", "sub": "Cinematic presentation for products.", "layout": "grid", "ratio": "16/9", "items": []},
    {"id": "ai", "name": "AI model", "sub": "AI-assisted model imagery and visual concepts.",
  "layout": "grid", "ratio": "4/5",
