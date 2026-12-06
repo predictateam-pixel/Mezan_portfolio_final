@@ -50,7 +50,7 @@ CATS = [
     ]},
     {"id": "motion", "name": "Designed to move.", "tab": "Motion Graphics", "sub": "Exploring motion, typography, animation, and visual expression through dynamic creative compositions.", "layout": "bento", "ratio": "16/9", "items": [
         "assets\\motion\\motion_01.mp4",
-        "assets\\motion\\motion_02.mp4"
+        "assets\\motion\\motion_02.mp4",
         "assets\\motion\\motion_03.mp4"
     ]},
     {"id": "thumbs", "name": "Thumbnail design", "sub": "Clean composition and readable type.", "layout": "grid", "ratio": "16/9",
@@ -61,7 +61,7 @@ CATS = [
         "assets\\ugc\\ugc_02.mp4"
     ]},
     {"id": "product", "name": "Product ads", "sub": "Cinematic presentation for products.", "layout": "grid", "ratio": "16/9", "items": [
-        "assets\\product_ads\\product_02.mp4",
+        "assets\\product_ads\\product_01.mp4","assets\\product_ads\\product_02.mp4",
         "assets\\product_ads\\product_03.mp4"
     ]},
    {"id": "ai", "name": "AI model", "sub": "AI-assisted model imagery and visual concepts.",
