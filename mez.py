@@ -15,31 +15,16 @@ CONFIG = {
     "instagramUrl": "https://www.instagram.com/_mezan._.sky_?obrf=NDdnbmg3andqZGRx",
     "showPhone": False,      # True only if it is a business number
     "formEndpoint": "",      # Formspree / Getform URL
-    "photo": "assets/mezan.jpeg",   # local path or URL (transparent PNG looks best; "" = glow shape)
+    "photo": "assets/mezan.jpeg",   # local path or URL (works even if the file sits in the repo root)
     "aboutExtra": ["I am a Graphic Designer and Video Editor passionate about creating visually engaging digital experiences.",
-        "My work combines creativity, storytelling, and modern design tools to deliver impactful visual content."],        # extra About paragraphs
-    "skills": {"Video Editing": [
-        "Adobe Premiere Pro",
-        "CapCut",
-        "After Effects"
-    ], "Graphic Design": [
-        "Photoshop",
-        "Illustrator",
-        "Canva"
-    ], "AI & Creative Tools": [
-        "Midjourney",
-        "ChatGPT",
-        "Leonardo AI"
-    ],
-               "Visual Storytelling": [
-                   "Branding",
-        "Social Media Design",
-        "Content Strategy"
-               ], "Digital Content": [
-                    "Instagram Reels",
-        "YouTube Shorts",
-        "Advertisement Design"
-               ]},
+        "My work combines creativity, storytelling, and modern design tools to deliver impactful visual content."],
+    "skills": {
+        "Video Editing": ["Adobe Premiere Pro", "CapCut", "After Effects"],
+        "Graphic Design": ["Photoshop", "Illustrator", "Canva"],
+        "AI & Creative Tools": ["Midjourney", "ChatGPT", "Leonardo AI"],
+        "Visual Storytelling": ["Branding", "Social Media Design", "Content Strategy"],
+        "Digital Content": ["Instagram Reels", "YouTube Shorts", "Advertisement Design"],
+    },
     "experience": [{
         "title": "Freelance Graphic Designer",
         "org": "Self Employed",
@@ -55,27 +40,27 @@ CONFIG = {
 }
 
 # item fields: title, desc, cover, video (local .mp4 / YouTube / Vimeo / Drive link), gallery:[], link, ratio
-# Paths can be local (relative to this file, e.g. "assets/x.jpg") or https:// links.
-# Example item:
-#   {"title": "Travel Reel", "desc": "Short cinematic edit", "cover": "assets/travel.jpg", "video": "assets/travel.mp4"}
+# Use forward slashes in paths: "assets/thumbnails/thumbnail_01.jpg"  (backslashes are also converted)
 CATS = [
     {"id": "reels", "name": "Reels", "sub": "Vertical stories built for scrolling.", "layout": "strip", "ratio": "9/16", "items": []},
     {"id": "motion", "name": "Designed to move.", "tab": "Motion Graphics", "sub": "Exploring motion, typography, animation, and visual expression through dynamic creative compositions.", "layout": "bento", "ratio": "16/9", "items": []},
-    {"id": "thumbs", "name": "Thumbnail design", "sub": "Clean composition and readable type.", "layout": "grid", "ratio": "16/9", "items": ["assets\\thumbnails\\thumbnail_01.jpg","assets\\thumbnails\\thumbnail_02.jpg","assets\\thumbnails\\thumbnail_03.jpg"]},
+    {"id": "thumbs", "name": "Thumbnail design", "sub": "Clean composition and readable type.", "layout": "grid", "ratio": "16/9",
+     "items": ["assets/thumbnails/thumbnail_01.jpg", "assets/thumbnails/thumbnail_02.jpg", "assets/thumbnails/thumbnail_03.jpg"]},
     {"id": "doc", "name": "Documentary", "sub": "Footage shaped into structured stories.", "layout": "wide", "ratio": "21/9", "items": []},
     {"id": "ugc", "name": "UGC ads", "sub": "Creator-style ads that feel natural.", "layout": "strip", "ratio": "9/16", "items": []},
     {"id": "product", "name": "Product ads", "sub": "Cinematic presentation for products.", "layout": "grid", "ratio": "16/9", "items": []},
     {"id": "ai", "name": "AI model", "sub": "AI-assisted model imagery and visual concepts.", "layout": "grid", "ratio": "4/5", "items": []},
-{"id": "creative Designing Portfolio", "name": "creative Designing Portfolio",
- "sub": "Passionate Graphic Designer crafting eye-catching designs, brand identities, and digital experiences that leave a lasting impression.",
- "layout": "grid", "ratio": "4/5",
- "items": [
-    {"title": "Creative Designer Portfolio",
-     "desc": "Brand identities and digital experiences",
-     "cover": "assets\\design_portfolio\\image.png",
-     "link": "https://creative-designer-portfolio-delta.vercel.app/"},
- ]},
-    {"id": "invite", "name": "Invitation cards", "sub": "Elegant layouts, typography and detail.", "layout": "mason", "ratio": "4/5", "items": ["assets\\invitations\\invitation_01.jpg","assets\\invitations\\invitation_02.jpg","assets\\invitations\\invitation_03.jpg"]},
+    {"id": "creative Designing Portfolio", "name": "creative Designing Portfolio",
+     "sub": "Passionate Graphic Designer crafting eye-catching designs, brand identities, and digital experiences that leave a lasting impression.",
+     "layout": "grid", "ratio": "4/5",
+     "items": [
+        {"title": "Creative Designer Portfolio",
+         "desc": "Brand identities and digital experiences",
+         "cover": "assets/design_portfolio/image.png",
+         "link": "https://creative-designer-portfolio-delta.vercel.app/"},
+     ]},
+    {"id": "invite", "name": "Invitation cards", "sub": "Elegant layouts, typography and detail.", "layout": "mason", "ratio": "4/5",
+     "items": ["assets/invitations/invitation_01.jpg", "assets/invitations/invitation_02.jpg", "assets/invitations/invitation_03.jpg"]},
 ]
 # ======================================================
 
@@ -89,13 +74,28 @@ NAV = [("home", "Home"), ("about", "About"), ("services", "Services"), ("work", 
 # ---------- local file helpers ----------
 BASE = os.path.dirname(os.path.abspath(__file__))
 
+MISSING = set()
+
+@st.cache_data(show_spinner=False, ttl=60)
+def _file_index():
+    idx = {}
+    for root, dirs, files in os.walk(BASE):
+        dirs[:] = [d for d in dirs if not d.startswith((".", "__")) and d not in ("node_modules", "venv")]
+        for f in files:
+            idx.setdefault(f.lower(), os.path.join(root, f))
+    return idx
+
 def local(u):
     """Return the real file path if u is a local file (relative to app.py or the current folder), else u unchanged."""
-    u = str(u or "")
+    u = str(u or "").replace("\\", "/")          # Windows paths (assets\\a.jpg) -> assets/a.jpg
     if not u or u.startswith(("http://", "https://", "data:", "//")): return u
     for b in (BASE, os.getcwd()):
         fp = os.path.join(b, u)
         if os.path.isfile(fp): return fp
+    # fallback for deployed (Linux) servers: ignore letter case and folder, match by file name
+    hit = _file_index().get(os.path.basename(u).lower())
+    if hit: return hit
+    MISSING.add(u)
     return u
 
 @st.cache_data(show_spinner=False)
@@ -120,12 +120,20 @@ def src(u, maxw=900):
 
 # ---------- items: plain file paths are allowed ----------
 VID_EXT = (".mp4", ".mov", ".webm", ".mkv", ".m4v", ".avi")
+IMG_EXT = (".jpg", ".jpeg", ".png", ".webp", ".gif", ".bmp")
 
 def _norm(it):
     """"assets/a.jpg" -> image item, "assets/a.mp4" -> video item (title taken from the file name)."""
     if isinstance(it, str):
-        title = os.path.splitext(os.path.basename(it))[0].replace("_", " ").replace("-", " ").title()
-        return {"title": title, "video": it} if it.lower().endswith(VID_EXT) else {"title": title, "cover": it}
+        if not it.lower().startswith("http"): it = it.replace("\\", "/")
+        low = it.lower().split("?")[0]
+        if low.startswith("http") and any(k in low for k in ("youtu", "vimeo.com", "drive.google.com")):
+            return {"title": "Video", "video": it}                       # online video link
+        if low.startswith("http") and not low.endswith(IMG_EXT + VID_EXT):
+            host = it.split("//", 1)[-1].split("/")[0].replace("www.", "")
+            return {"title": host, "link": it}                           # website link
+        title = os.path.splitext(os.path.basename(low))[0].replace("_", " ").replace("-", " ").title()
+        return {"title": title, "video": it} if low.endswith(VID_EXT) else {"title": title, "cover": it}
     return it
 for _c in CATS:
     _c["items"] = [_norm(i) for i in _c["items"]]
@@ -458,3 +466,7 @@ with st.container(key="sec-foot"):
     md('<div class="ft"><div><b style="font:400 24px var(--hd);letter-spacing:.04em;color:var(--t1)">MEZAN MALLIK</b><p>CREATIVITY MEETS TECHNOLOGY.</p><p>Kolkata, West Bengal, India</p></div>'
        '<div class="fl">' + "".join(f'<a href="#{i}">{n}</a>' for i, n in NAV) + f'<a href="{esc(IG)}" target="_blank" rel="noopener">Instagram</a></div></div>'
        f'<div class="cp">© {datetime.date.today().year} Md. Mezan Mallik. All rights reserved.</div>')
+
+# debug helper: open  your-app-url/?debug=1  to see which files could not be found
+if st.query_params.get("debug"):
+    st.warning("Missing files: " + (", ".join(sorted(MISSING)) or "none"))
