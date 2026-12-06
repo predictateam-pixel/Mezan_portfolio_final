@@ -42,7 +42,12 @@ CONFIG = {
 # item fields: title, desc, cover, video (local .mp4 / YouTube / Vimeo / Drive link), gallery:[], link, ratio
 # Use forward slashes in paths: "assets/thumbnails/thumbnail_01.jpg"  (backslashes are also converted)
 CATS = [
-    {"id": "reels", "name": "Reels", "sub": "Vertical stories built for scrolling.", "layout": "strip", "ratio": "9/16", "items": []},
+    {"id": "reels", "name": "Reels", "sub": "Vertical stories built for scrolling.", "layout": "strip", "ratio": "9/16", "items": [
+        "assets\reels\\reel_02.mp4",
+        "assets\reels\reel_03.mp4",
+        "assets\reels\reel_04.mp4",
+        "assets\reels\reel_05.mp4"
+    ]},
     {"id": "motion", "name": "Designed to move.", "tab": "Motion Graphics", "sub": "Exploring motion, typography, animation, and visual expression through dynamic creative compositions.", "layout": "bento", "ratio": "16/9", "items": [
         "assets\motion\motion_01.mp4",
         "assets\motion\motion_03.mp4"
