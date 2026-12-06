@@ -42,7 +42,7 @@ CONFIG = {
 # item fields: title, desc, cover, video (local .mp4 / YouTube / Vimeo / Drive link), gallery:[], link, ratio
 # Use forward slashes in paths: "assets/thumbnails/thumbnail_01.jpg"  (backslashes are also converted)
 CATS = [
-    {"id": "reels", "name": "Reels", "sub": "Vertical stories built for scrolling.", "layout": "strip", "ratio": "9/16", "items": [
+    {"id": "reels", "name": "Reels & short-form video editing", "sub": "Vertical stories built for scrolling.", "layout": "strip", "ratio": "9/16", "items": [
         "assets\\reels\\reel_02.mp4",
         "assets\\reels\\reel_03.mp4",
         "assets\\reels\\reel_04.mp4",
@@ -59,7 +59,10 @@ CATS = [
         "assets\\ugc\\ugc_01.mp4",
         "assets\\ugc\\ugc_02.mp4"
     ]},
-    {"id": "product", "name": "Product ads", "sub": "Cinematic presentation for products.", "layout": "grid", "ratio": "16/9", "items": []},
+    {"id": "product", "name": "Product ads", "sub": "Cinematic presentation for products.", "layout": "grid", "ratio": "16/9", "items": [
+        "assets\\product_ads\\product_02.mp4",
+        "assets\\product_ads\\product_02.mp4"
+    ]},
    {"id": "ai", "name": "AI model", "sub": "AI-assisted model imagery and visual concepts.",
  "layout": "grid", "ratio": "4/5",
  "items": [
@@ -461,7 +464,7 @@ with st.container(key="sec-contact"):
         with st.form("cform", border=False):
             name = st.text_input("NAME")
             email = st.text_input("EMAIL")
-            ptype = st.selectbox("PROJECT TYPE", ["Reels", "Motion graphics", "Thumbnail", "Documentary", "UGC ad",
+            ptype = st.selectbox("PROJECT TYPE", ["Reels & short-form video editing", "Motion graphics", "Thumbnail", "Documentary", "UGC ad",
                                                   "Product ad", "AI model visuals", "Invitation card", "Other"])
             msg = st.text_area("MESSAGE", height=120)
             sent = st.form_submit_button("SEND MESSAGE", type="primary")
