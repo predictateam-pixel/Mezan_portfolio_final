@@ -54,7 +54,7 @@ CATS = [
     ]},
     {"id": "thumbs", "name": "Thumbnail design", "sub": "Clean composition and readable type.", "layout": "grid", "ratio": "16/9",
      "items": ["assets/thumbnails/thumbnail_01.jpg", "assets/thumbnails/thumbnail_02.jpg", "assets/thumbnails/thumbnail_03.jpg"]},
-    {"id": "doc", "name": "Documentary", "sub": "Footage shaped into structured stories.", "layout": "wide", "ratio": "21/9", "items": []},
+    
     {"id": "ugc", "name": "UGC ads", "sub": "Creator-style ads that feel natural.", "layout": "strip", "ratio": "9/16", "items": [
         "assets\\ugc\\ugc_01.mp4",
         "assets\\ugc\\ugc_02.mp4"
@@ -350,7 +350,6 @@ with st.container(key="sec-about"):
 # ---------- services ----------
 SV = [("Reels & short-form video editing", "Engaging vertical videos designed with creative pacing, visual rhythm, smooth transitions and platform-friendly storytelling."),
       ("Thumbnail design", "Visually compelling YouTube thumbnails that combine strong composition, readable typography and attention-grabbing visual concepts."),
-      ("Documentary video editing", "Story-focused editing that transforms raw footage into structured, engaging visual narratives."),
       ("UGC ad creation", "Creator-style advertising content designed to communicate product value through natural, engaging visual storytelling."),
       ("Product ad creation", "Premium product-focused advertising creatives combining cinematic visuals, strong presentation and effective storytelling."),
       ("AI model visuals", "AI-assisted model imagery and creative visual concepts for modern digital content."),
@@ -464,7 +463,7 @@ with st.container(key="sec-contact"):
         with st.form("cform", border=False):
             name = st.text_input("NAME")
             email = st.text_input("EMAIL")
-            ptype = st.selectbox("PROJECT TYPE", ["Reels & short-form video editing", "Motion graphics", "Thumbnail", "Documentary", "UGC ad",
+            ptype = st.selectbox("PROJECT TYPE", ["Reels & short-form video editing", "Motion graphics", "Thumbnail", "UGC ad",
                                                   "Product ad", "AI model visuals", "Invitation card", "Other"])
             msg = st.text_area("MESSAGE", height=120)
             sent = st.form_submit_button("SEND MESSAGE", type="primary")
