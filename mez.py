@@ -43,13 +43,23 @@ CONFIG = {
 # Use forward slashes in paths: "assets/thumbnails/thumbnail_01.jpg"  (backslashes are also converted)
 CATS = [
     {"id": "reels", "name": "Reels", "sub": "Vertical stories built for scrolling.", "layout": "strip", "ratio": "9/16", "items": []},
-    {"id": "motion", "name": "Designed to move.", "tab": "Motion Graphics", "sub": "Exploring motion, typography, animation, and visual expression through dynamic creative compositions.", "layout": "bento", "ratio": "16/9", "items": []},
+    {"id": "motion", "name": "Designed to move.", "tab": "Motion Graphics", "sub": "Exploring motion, typography, animation, and visual expression through dynamic creative compositions.", "layout": "bento", "ratio": "16/9", "items": [
+        "assets\motion\motion_01.mp4",
+        "assets\motion\motion_03.mp4"
+    ]},
     {"id": "thumbs", "name": "Thumbnail design", "sub": "Clean composition and readable type.", "layout": "grid", "ratio": "16/9",
      "items": ["assets/thumbnails/thumbnail_01.jpg", "assets/thumbnails/thumbnail_02.jpg", "assets/thumbnails/thumbnail_03.jpg"]},
     {"id": "doc", "name": "Documentary", "sub": "Footage shaped into structured stories.", "layout": "wide", "ratio": "21/9", "items": []},
     {"id": "ugc", "name": "UGC ads", "sub": "Creator-style ads that feel natural.", "layout": "strip", "ratio": "9/16", "items": []},
     {"id": "product", "name": "Product ads", "sub": "Cinematic presentation for products.", "layout": "grid", "ratio": "16/9", "items": []},
-    {"id": "ai", "name": "AI model", "sub": "AI-assisted model imagery and visual concepts.", "layout": "grid", "ratio": "4/5", "items": []},
+   {"id": "ai", "name": "AI model", "sub": "AI-assisted model imagery and visual concepts.",
+ "layout": "grid", "ratio": "4/5",
+ "items": [
+    {"title": "Jarvis AI Assistant",
+     "desc": "Interactive Jarvis-style AI interface",
+     "cover": "assets/ai_model/jarvis.jpg",
+     "link": "https://mezansky.netlify.app"},
+ ]},
     {"id": "creative Designing Portfolio", "name": "creative Designing Portfolio",
      "sub": "Passionate Graphic Designer crafting eye-catching designs, brand identities, and digital experiences that leave a lasting impression.",
      "layout": "grid", "ratio": "4/5",
